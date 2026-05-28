@@ -1,0 +1,26 @@
+{
+  "firestore": [
+    {
+      "database": "(default)",
+      "rules": "firestore.default.rules"
+    },
+    {
+      "database": "idrisoft-firebase",
+      "rules": "firestore.idrisoft.rules"
+    }
+  ],
+  "hosting": {
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  }
+}

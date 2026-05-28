@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Idrisoft Ogbomoso Security</title>
+    <script src="https://www.gstatic.com/firebasejs/10.0.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.0.0/firebase-firestore-compat.js"></script>
+     <script src="https://www.gstatic.com/firebasejs/10.0.0/firebase-storage-compat.js"></script>
+    <style>
+      body { font-family: sans-serif; background: #f4f4f4; padding: 20px; }
+      .event-card { background: white; padding: 15px; margin-bottom: 10px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+      .timestamp { color: #666; font-size: 0.8em; }
+    </style>
+  </head>
+  <body>
+    <h1>Shop Security Events</h1>
+    <div id="events-list">Loading events from Ogbomoso...</div>
+
+    <script>
+      const firebaseConfig = {
+    apiKey: "AIzaSyB2pedBNZlxScC1jcPpXbrNoBkGs5ptTH4",
+    authDomain: "emailreader-410105.firebaseapp.com",
+    projectId: "emailreader-410105",
+    storageBucket: "idrisoft_shop_v1", 
+    messagingSenderId: "602870818820",
+    appId: "1:602870818820:web:294304da5a91f88d81ad51"
+  };
+
+  // Initialize Firebase
+  const app = firebase.initializeApp(firebaseConfig);
+
+  // Initialize Firestore
+  const db = firebase.firestore();
+  const eventsRef = db.collection("shop_events");
+
+      // 2. FETCH EVENTS
+      eventsRef.orderBy("timestamp", "desc").limit(10).onSnapshot((snapshot) => {
+        const listDiv = document.getElementById("events-list");
+        listDiv.innerHTML = ""; // Clear loader
+        
+        snapshot.forEach((doc) => {
+        const data = doc.data();
+  
+  // Direct Public URL format for Google Cloud Storage
+  // Format: https://storage.googleapis.com/[BUCKET_NAME]/[FILE_PATH]
+  const imageUrl = `https://storage.googleapis.com/idrisoft_shop_v1/${data.image_url}`;
+  
+  const card = document.createElement("div");
+  card.className = "event-card";
+  card.innerHTML = `
+    <div class="badge">Motion Detected</div>
+    <span class="timestamp">${data.timestamp.toDate().toLocaleString()}</span>
+    <img src="${imageUrl}" class="event-image" >
+    <p><small>Device: ${data.device_id}</small></p>
+  `;
+  listDiv.appendChild(card);
+});
+
+      });
+    </script>
+  </body>
+</html>
